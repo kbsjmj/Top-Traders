@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "top-traders"
+version = "0.1.0"
+description = "키움 조건검색 기반 모의투자 자동매매 데스크톱 앱"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "keyring>=25",
+    "kiwoom-client>=0.7.1,<0.8",
+    "PySide6-Essentials>=6.8",
+]
+
+[project.scripts]
+top-traders = "top_traders.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/top_traders"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
